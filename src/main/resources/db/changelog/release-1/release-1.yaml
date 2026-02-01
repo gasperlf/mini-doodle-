@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_users_table
+      author: lewisfr
+      runOnChange: true
+      changes:
+        - sqlFile:
+            path: /db/changelog/release-1/scripts/create_users-table.sql
+  - changeSet:
+      id: create_calendars_table
+      author: lewisfr
+      runOnChange: true
+      changes:
+        - sqlFile:
+            path: /db/changelog/release-1/scripts/create_calendars-table.sql
