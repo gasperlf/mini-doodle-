@@ -1,0 +1,54 @@
+
+services:
+  db:
+    image: postgres:16.3
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: doodle
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: doodle_db
+    volumes:
+      - doodle-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - doodle-ntw
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U doodle -d doodle_db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: secret
+    ports:
+      - "8081:80"
+    networks:
+      - doodle-ntw
+  doodle_backend:
+    build:
+      context: .
+    container_name: doodle_backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      POSTGRES_HOST: postgres-db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: doodle_db
+      POSTGRES_USER: doodle
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "8080:8080"
+    networks:
+      - doodle-ntw
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  doodle-data:
+networks:
+  doodle-ntw:
+    driver: bridge

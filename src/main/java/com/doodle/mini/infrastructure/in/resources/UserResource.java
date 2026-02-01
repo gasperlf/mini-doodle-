@@ -11,6 +11,8 @@ import com.doodle.mini.infrastructure.in.dto.request.CreateUserRequest;
 import com.doodle.mini.infrastructure.in.dto.response.UserResponse;
 import com.doodle.mini.infrastructure.in.mappers.UserMapper;
 
+import jakarta.transaction.Transactional;
+
 @RestController
 public class UserResource implements UserApi {
 
@@ -23,6 +25,7 @@ public class UserResource implements UserApi {
     }
 
     @Override
+    @Transactional
     public ResponseEntity<UserResponse> createUser(CreateUserRequest createUserRequest) {
         CreateUserCommand createUserCommand =
                 userMapper.createUserRequestMapToCreateUserCommand(createUserRequest);
