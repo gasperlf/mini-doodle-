@@ -3,6 +3,7 @@ package com.doodle.mini.application.services;
 import org.springframework.stereotype.Service;
 
 import com.doodle.mini.domain.commands.CreateSlotCommand;
+import com.doodle.mini.domain.commands.DeleteSlotCommand;
 import com.doodle.mini.domain.entities.Calendar;
 import com.doodle.mini.domain.entities.Slot;
 import com.doodle.mini.domain.exceptions.InvalidSlotException;
@@ -61,5 +62,10 @@ public class SlotServiceImpl implements SlotService {
                 persisted.getEndTime());
 
         return persisted;
+    }
+
+    @Override
+    public void deleteSlot(DeleteSlotCommand deleteSlotCommand) {
+        slotRepository.deleteSlot(deleteSlotCommand);
     }
 }

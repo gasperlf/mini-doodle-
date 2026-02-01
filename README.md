@@ -64,7 +64,8 @@ response 400:
 task_2:  Create a functionality to users create slots.
 
 ```http request
-uri: /users/{user_id}/slots
+POST:
+uri: /users/{userId}/slots
 ```
 Request
 ```json
@@ -92,4 +93,17 @@ Response 400
   "status": 400,
   "title": "Bad Request"
 }
+```
+
+task_3:  Create a functionality to users delete slots.
+
+```http request
+DELETE
+uri: /users/{userId}/slots/{slotId}
+```
+
+It was added Pitest
+
+```shell
+mvn test-compile org.pitest:pitest-maven:mutationCoverage
 ```

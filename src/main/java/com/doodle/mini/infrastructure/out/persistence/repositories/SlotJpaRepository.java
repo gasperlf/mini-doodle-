@@ -22,4 +22,6 @@ public interface SlotJpaRepository extends JpaRepository<SlotEntity, UUID> {
             @Param("calendarId") UUID calendarId,
             @Param("startDate") Instant startDate,
             @Param("endDate") Instant endDate);
+
+    void deleteByCalendarIdAndId(UUID calendarId, UUID id);
 }

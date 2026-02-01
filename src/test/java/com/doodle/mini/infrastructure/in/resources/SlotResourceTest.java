@@ -4,7 +4,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.HttpStatus.CREATED;
+import static org.springframework.http.HttpStatus.NO_CONTENT;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -126,5 +129,17 @@ class SlotResourceTest extends AbstractWebMvcTest {
                 mapper.readValue(
                         resultAction.getResponse().getContentAsString(), ProblemDetail.class);
         Assertions.assertNotNull(result);
+    }
+
+    @Test
+    void shouldDeleteSlot() throws Exception {
+
+        var resultActionsResponse =
+                executeRequest(
+                        delete(
+                                "/users/085a7443-279d-461a-b5ce-19499b6e9767/slots/085a7443-279d-461a-b5ce-19499b6e9767"));
+        var resultAction = resultActionsResponse.andReturn();
+        resultActionsResponse.andExpect(status().is(NO_CONTENT.value()));
+        Assertions.assertNotNull(resultAction);
     }
 }

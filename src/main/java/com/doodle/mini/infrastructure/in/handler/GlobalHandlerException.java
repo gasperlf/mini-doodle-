@@ -38,9 +38,11 @@ public class GlobalHandlerException extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
-    public ResponseEntity<ProblemDetail> handleObjectOptimisticLockingFailureException(ObjectOptimisticLockingFailureException ex) {
-       ProblemDetail problemDetail =
-                ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "It was not possible to save it, retry it again");
-       return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
+    public ResponseEntity<ProblemDetail> handleObjectOptimisticLockingFailureException(
+            ObjectOptimisticLockingFailureException ex) {
+        ProblemDetail problemDetail =
+                ProblemDetail.forStatusAndDetail(
+                        HttpStatus.CONFLICT, "It was not possible to save it, retry it again");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
     }
 }
