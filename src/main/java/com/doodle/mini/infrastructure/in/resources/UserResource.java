@@ -1,14 +1,15 @@
 package com.doodle.mini.infrastructure.in.resources;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.doodle.mini.domain.commands.CreateUserCommand;
 import com.doodle.mini.domain.entities.User;
 import com.doodle.mini.domain.port.in.UserService;
 import com.doodle.mini.infrastructure.in.dto.request.CreateUserRequest;
 import com.doodle.mini.infrastructure.in.dto.response.UserResponse;
 import com.doodle.mini.infrastructure.in.mappers.UserMapper;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class UserResource implements UserApi {
@@ -23,10 +24,10 @@ public class UserResource implements UserApi {
 
     @Override
     public ResponseEntity<UserResponse> createUser(CreateUserRequest createUserRequest) {
-        CreateUserCommand createUserCommand = userMapper.createUserRequestMapToCreateUserCommand(createUserRequest);
+        CreateUserCommand createUserCommand =
+                userMapper.createUserRequestMapToCreateUserCommand(createUserRequest);
         User user = userService.createUser(createUserCommand);
-        UserResponse userResponse =userMapper.createUserResponseMapToUserResponse(user);
+        UserResponse userResponse = userMapper.createUserResponseMapToUserResponse(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
     }
 }
-

@@ -1,8 +1,8 @@
 package com.doodle.mini.domain.port.out;
 
-import com.doodle.mini.domain.entities.User;
-
 import java.util.Optional;
+
+import com.doodle.mini.domain.entities.User;
 
 public interface UserRepository {
 

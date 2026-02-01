@@ -1,10 +1,9 @@
 package com.doodle.mini.domain.vo;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
-
 import java.util.UUID;
+
+import lombok.AllArgsConstructor;
+import lombok.Setter;
 
 @Setter
 @AllArgsConstructor

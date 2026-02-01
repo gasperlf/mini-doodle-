@@ -1,6 +1,5 @@
 package com.doodle.mini.infrastructure.in.dto.request;
 
-
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,10 +14,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class CreateUserRequest {
 
-    @NotEmpty
-    private String email;
-    @NotEmpty
-    private String name;
-    @NotEmpty
-    private String lastname;
+    @NotEmpty private String email;
+    @NotEmpty private String name;
+    @NotEmpty private String lastname;
 }

@@ -1,6 +1,7 @@
 package com.doodle.mini.domain.entities;
 
 import com.doodle.mini.domain.vo.ID;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

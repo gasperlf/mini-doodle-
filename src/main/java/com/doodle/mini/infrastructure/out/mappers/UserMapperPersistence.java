@@ -1,10 +1,10 @@
 package com.doodle.mini.infrastructure.out.mappers;
 
+import org.springframework.stereotype.Component;
+
 import com.doodle.mini.domain.entities.User;
 import com.doodle.mini.domain.vo.ID;
 import com.doodle.mini.infrastructure.out.persistence.entities.UserEntity;
-import org.springframework.stereotype.Component;
-
 
 @Component
 public class UserMapperPersistence {

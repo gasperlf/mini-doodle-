@@ -1,7 +1,9 @@
 package com.doodle.mini.infrastructure.out.persistence.entities;
 
+import java.time.Instant;
+import java.util.UUID;
+
 import jakarta.persistence.Entity;
-import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
@@ -12,12 +14,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
-import java.time.Instant;
-import java.util.UUID;
 
 @Table(name = "users")
 @Entity
@@ -27,21 +23,16 @@ import java.util.UUID;
 @AllArgsConstructor
 public class UserEntity {
 
-    @Id
-    private UUID id;
-    @NotEmpty
-    private String email;
-    @NotEmpty
-    private String name;
-    @NotEmpty
-    private String lastname;
+    @Id private UUID id;
+    @NotEmpty private String email;
+    @NotEmpty private String name;
+    @NotEmpty private String lastname;
 
     private Instant createdAt;
 
     private Instant updatedAt;
 
-    @Version
-    private Long version;
+    @Version private Long version;
 
     @PrePersist
     public void prePersist() {

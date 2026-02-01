@@ -1,9 +1,9 @@
 package com.doodle.mini.domain.commands;
 
+import java.util.UUID;
+
 import com.doodle.mini.domain.entities.User;
 import com.doodle.mini.domain.vo.ID;
-
-import java.util.UUID;
 
 public record CreateUserCommand(String email, String name, String lastname) {
 
