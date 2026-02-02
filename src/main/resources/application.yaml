@@ -26,4 +26,4 @@ spring:
     enabled: true
     drop-first: false
 server:
-  port: ${SERVICE_PORT:8081}
+  port: ${SERVICE_PORT:8080}

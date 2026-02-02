@@ -20,12 +20,14 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.doodle.mini.domain.commands.CreateSlotCommand;
+import com.doodle.mini.domain.commands.DeleteMeetingCommand;
 import com.doodle.mini.domain.commands.DeleteSlotCommand;
 import com.doodle.mini.domain.entities.Calendar;
 import com.doodle.mini.domain.entities.Slot;
 import com.doodle.mini.domain.exceptions.InvalidSlotException;
 import com.doodle.mini.domain.exceptions.NotFoundResourceException;
 import com.doodle.mini.domain.port.out.CalendarRepository;
+import com.doodle.mini.domain.port.out.MeetingRepository;
 import com.doodle.mini.domain.port.out.SlotRepository;
 import com.doodle.mini.domain.vo.ID;
 import com.doodle.mini.domain.vo.SlotRange;
@@ -36,6 +38,7 @@ class SlotServiceImplTest {
     @InjectMocks SlotServiceImpl sut;
     @Mock SlotRepository slotRepository;
     @Mock CalendarRepository calendarRepository;
+    @Mock MeetingRepository meetingRepository;
 
     @Captor ArgumentCaptor<SlotRange> slotRangeArgumentCaptor;
 
@@ -139,6 +142,7 @@ class SlotServiceImplTest {
                 new DeleteSlotCommand(ID.getId(UUID.randomUUID()), ID.getId(UUID.randomUUID()));
 
         doNothing().when(slotRepository).deleteSlot(Mockito.any(DeleteSlotCommand.class));
+        doNothing().when(meetingRepository).delete(Mockito.any(DeleteMeetingCommand.class));
 
         // act
         sut.deleteSlot(command);

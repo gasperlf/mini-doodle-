@@ -3,6 +3,7 @@ package com.doodle.mini.application.services;
 import org.springframework.stereotype.Service;
 
 import com.doodle.mini.domain.commands.CreateSlotCommand;
+import com.doodle.mini.domain.commands.DeleteMeetingCommand;
 import com.doodle.mini.domain.commands.DeleteSlotCommand;
 import com.doodle.mini.domain.entities.Calendar;
 import com.doodle.mini.domain.entities.Slot;
@@ -10,6 +11,7 @@ import com.doodle.mini.domain.exceptions.InvalidSlotException;
 import com.doodle.mini.domain.exceptions.NotFoundResourceException;
 import com.doodle.mini.domain.port.in.SlotService;
 import com.doodle.mini.domain.port.out.CalendarRepository;
+import com.doodle.mini.domain.port.out.MeetingRepository;
 import com.doodle.mini.domain.port.out.SlotRepository;
 import com.doodle.mini.domain.vo.SlotRange;
 
@@ -21,10 +23,15 @@ public class SlotServiceImpl implements SlotService {
 
     private final CalendarRepository calendarRepository;
     private final SlotRepository slotRepository;
+    private final MeetingRepository meetingRepository;
 
-    public SlotServiceImpl(CalendarRepository calendarRepository, SlotRepository slotRepository) {
+    public SlotServiceImpl(
+            CalendarRepository calendarRepository,
+            SlotRepository slotRepository,
+            MeetingRepository meetingRepository) {
         this.calendarRepository = calendarRepository;
         this.slotRepository = slotRepository;
+        this.meetingRepository = meetingRepository;
     }
 
     @Override
@@ -65,7 +72,10 @@ public class SlotServiceImpl implements SlotService {
     }
 
     @Override
-    public void deleteSlot(DeleteSlotCommand deleteSlotCommand) {
-        slotRepository.deleteSlot(deleteSlotCommand);
+    public void deleteSlot(DeleteSlotCommand command) {
+        DeleteMeetingCommand deleteMeetingCommand =
+                new DeleteMeetingCommand(command.userId(), command.slotId());
+        meetingRepository.delete(deleteMeetingCommand);
+        slotRepository.deleteSlot(command);
     }
 }

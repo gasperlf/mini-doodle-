@@ -25,7 +25,7 @@ design your solution according to that.
 According to the description of the exercise I need to:
 
 - Register users
-- Management slots (create, update and delete)
+- Management slots (create, list (range of time) and delete)
 - Covert slots into meetings
 
 **Tasks**
@@ -64,8 +64,7 @@ response 400:
 task_2:  Create a functionality to users create slots.
 
 ```http request
-POST:
-uri: /users/{userId}/slots
+POST /users/{userId}/slots
 ```
 Request
 ```json
@@ -98,9 +97,21 @@ Response 400
 task_3:  Create a functionality to users delete slots.
 
 ```http request
-DELETE
-uri: /users/{userId}/slots/{slotId}
+DELETE /users/{userId}/slots/{slotId}
 ```
+
+task_4: Convert a slot in a meeting.
+    - Check that slot is FREE
+    - Mark slot like BUSY
+    - Create a meeting
+    - Add participants
+    - Review delete slot endpoint
+
+task_5: Search participants
+    - return participants to add a meeting
+
+task_6 Get a slot with information about meeting
+
 
 It was added Pitest
 

@@ -24,4 +24,12 @@ public class Slot {
     private Long duration;
     private SlotStatus status;
     private ID calendarId;
+
+    public boolean isFree() {
+        return status == SlotStatus.FREE;
+    }
+
+    public boolean isBusy() {
+        return status == SlotStatus.BUSY;
+    }
 }

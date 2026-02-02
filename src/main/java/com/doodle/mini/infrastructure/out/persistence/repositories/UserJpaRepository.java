@@ -14,4 +14,8 @@ import com.doodle.mini.infrastructure.out.persistence.entities.UserEntity;
 public interface UserJpaRepository extends JpaRepository<UserEntity, UUID> {
 
     Optional<UserEntity> findByEmail(@NonNull String email);
+
+    boolean existsByEmail(@NonNull String email);
+
+    boolean existsById(@NonNull UUID id);
 }

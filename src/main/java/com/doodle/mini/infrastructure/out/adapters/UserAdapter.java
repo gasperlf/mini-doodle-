@@ -9,6 +9,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.doodle.mini.domain.entities.User;
 import com.doodle.mini.domain.port.out.UserRepository;
+import com.doodle.mini.domain.vo.ID;
 import com.doodle.mini.infrastructure.out.mappers.UserMapperPersistence;
 import com.doodle.mini.infrastructure.out.persistence.entities.CalendarEntity;
 import com.doodle.mini.infrastructure.out.persistence.entities.UserEntity;
@@ -38,7 +39,7 @@ public class UserAdapter implements UserRepository {
 
     @Override
     public boolean existUser(String email) {
-        return userJpaRepository.findByEmail(email).isPresent();
+        return userJpaRepository.existsByEmail(email);
     }
 
     @Override
@@ -57,5 +58,15 @@ public class UserAdapter implements UserRepository {
 
         // map entity to domain
         return userMapperPersistence.mapToUser(persisted);
+    }
+
+    @Override
+    public Optional<User> findById(ID id) {
+        return userJpaRepository.findById(id.getValue()).map(userMapperPersistence::mapToUser);
+    }
+
+    @Override
+    public boolean existUser(ID id) {
+        return userJpaRepository.existsById(id.getValue());
     }
 }
