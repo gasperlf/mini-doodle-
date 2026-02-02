@@ -111,10 +111,183 @@ task_5: Search participants
     - return participants to add a meeting
 
 task_6 Get a slot with information about meeting
+...
+..
+.
 
-
-It was added Pitest
 
 ```shell
 mvn test-compile org.pitest:pitest-maven:mutationCoverage
 ```
+
+## Quick Start
+
+The fastest way to run the complete application:
+
+### Start all services (backend, database)
+```bash
+docker compose up -d
+```
+### View logs
+```bash
+docker compose logs -f
+```
+
+## Project Structure
+The idea for solution was use hexagonal architecture and domain driven design.
+
+## Stack
+- Spring boot 4
+- Java 21
+- Postgres
+- JPA
+- OpenApi (http://localhost:8080/swagger-ui/index.html)
+- Pitest
+- Hibernate
+- Hexagonal Architecture
+
+-- Pending to add
+- Integration test
+- Performance test
+- Unit test for architecture 
+
+
+```shell
+mini-doodle
+.
+├── Dockerfile
+├── README.md
+├── docker-compose.yaml
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── doodle
+    │   │           └── mini
+    │   │               ├── MiniDoodleApplication.java
+    │   │               ├── application
+    │   │               │   ├── package-info.java
+    │   │               │   └── services
+    │   │               │       ├── MeetingServiceImpl.java
+    │   │               │       ├── SlotServiceImpl.java
+    │   │               │       └── UserServiceImpl.java
+    │   │               ├── domain
+    │   │               │   ├── commands
+    │   │               │   │   ├── CreateMeetingCommand.java
+    │   │               │   │   ├── CreateSlotCommand.java
+    │   │               │   │   ├── CreateUserCommand.java
+    │   │               │   │   ├── DeleteMeetingCommand.java
+    │   │               │   │   └── DeleteSlotCommand.java
+    │   │               │   ├── entities
+    │   │               │   │   ├── Calendar.java
+    │   │               │   │   ├── Meeting.java
+    │   │               │   │   ├── MeetingParticipant.java
+    │   │               │   │   ├── Slot.java
+    │   │               │   │   └── User.java
+    │   │               │   ├── exceptions
+    │   │               │   │   ├── FoundResourceException.java
+    │   │               │   │   ├── InvalidDomainObjectException.java
+    │   │               │   │   ├── InvalidParticipantMeeting.java
+    │   │               │   │   ├── InvalidParticipantMeetingException.java
+    │   │               │   │   ├── InvalidSlotException.java
+    │   │               │   │   └── NotFoundResourceException.java
+    │   │               │   ├── package-info.java
+    │   │               │   ├── port
+    │   │               │   │   ├── in
+    │   │               │   │   │   ├── MeetingService.java
+    │   │               │   │   │   ├── SlotService.java
+    │   │               │   │   │   └── UserService.java
+    │   │               │   │   ├── out
+    │   │               │   │   │   ├── CalendarRepository.java
+    │   │               │   │   │   ├── MeetingRepository.java
+    │   │               │   │   │   ├── SlotRepository.java
+    │   │               │   │   │   └── UserRepository.java
+    │   │               │   │   └── package-info.java
+    │   │               │   └── vo
+    │   │               │       ├── ID.java
+    │   │               │       ├── SlotRange.java
+    │   │               │       └── SlotStatus.java
+    │   │               └── infrastructure
+    │   │                   ├── config
+    │   │                   │   └── OpenApiConfig.java
+    │   │                   ├── in
+    │   │                   │   ├── dto
+    │   │                   │   │   ├── package-info.java
+    │   │                   │   │   ├── request
+    │   │                   │   │   └── response
+    │   │                   │   ├── handler
+    │   │                   │   │   └── GlobalHandlerException.java
+    │   │                   │   ├── mappers
+    │   │                   │   │   ├── MeetingMapper.java
+    │   │                   │   │   ├── SlotMapper.java
+    │   │                   │   │   └── UserMapper.java
+    │   │                   │   └── resources
+    │   │                   │       ├── MeetingApi.java
+    │   │                   │       ├── MeetingResource.java
+    │   │                   │       ├── SlotApi.java
+    │   │                   │       ├── SlotResource.java
+    │   │                   │       ├── UserApi.java
+    │   │                   │       └── UserResource.java
+    │   │                   ├── out
+    │   │                   │   ├── adapters
+    │   │                   │   │   ├── CalendarAdapter.java
+    │   │                   │   │   ├── MeetingAdapter.java
+    │   │                   │   │   ├── SlotAdapter.java
+    │   │                   │   │   └── UserAdapter.java
+    │   │                   │   ├── mappers
+    │   │                   │   │   ├── CalendarMapperPersistence.java
+    │   │                   │   │   ├── MeetingMapperPersistence.java
+    │   │                   │   │   ├── ParticipantMapperPersistence.java
+    │   │                   │   │   ├── SlotMapperPersistence.java
+    │   │                   │   │   └── UserMapperPersistence.java
+    │   │                   │   ├── package-info.java
+    │   │                   │   └── persistence
+    │   │                   │       ├── entities
+    │   │                   │       ├── package-info.java
+    │   │                   │       └── repositories
+    │   │                   └── package-info.java
+    │   └── resources
+    │       ├── application-prod.yaml
+    │       ├── application.yaml
+    │       └── db
+    │           └── changelog
+    │               ├── changelog-master.yaml
+    │               └── release-1
+    │                   ├── release-1.yaml
+    │                   └── scripts
+    │                       ├── create_calendars-table.sql
+    │                       ├── create_meeting_participants-table.sql
+    │                       ├── create_meetings-table.sql
+    │                       ├── create_slots-table.sql
+    │                       └── create_users-table.sql
+    └── test
+        └── java
+            └── com
+                └── doodle
+                    └── mini
+                        ├── MiniDoodleApplicationTests.java
+                        ├── application
+                        │   └── services
+                        │       ├── MeetingServiceImplTest.java
+                        │       ├── SlotServiceImplTest.java
+                        │       └── UserServiceImplTest.java
+                        └── infrastructure
+                            └── in
+                                └── resources
+                                    ├── AbstractWebMvcTest.java
+                                    ├── MeetingResourceTest.java
+                                    ├── SlotResourceTest.java
+                                    └── UserResourceTest.java
+
+```
+## Test
+
+### Jacoco
+
+![jacoco.png](docs/jacoco.png)
+
+### Pitest
+![pitest.png](docs/pitest.png)
